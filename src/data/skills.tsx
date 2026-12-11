@@ -7,8 +7,8 @@ import {
   FaNodeJs,
 } from "react-icons/fa";
 
-import { TbBrandJavascript } from "react-icons/tb";
-import { SiTypescript, SiNextdotjs, SiCsharp } from "react-icons/si";
+import { TbBrandCSharp, TbBrandJavascript } from "react-icons/tb";
+import { SiTypescript, SiNextdotjs } from "react-icons/si";
 
 export const skills = [
   {
@@ -54,6 +54,6 @@ export const skills = [
   {
     name: "c#",
     title: "C#",
-    icon: <SiCsharp size={24} />,
+    icon: <TbBrandCSharp size={24} />,
   },
 ];

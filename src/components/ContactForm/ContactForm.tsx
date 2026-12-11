@@ -18,17 +18,19 @@ const ContactForm: React.FC<Props> = ({
   setEmail,
   setMessage,
 }) => {
-  const form = useRef<HTMLFormElement | any>();
+  const form = useRef<HTMLFormElement>(null);
 
   const sendEmail = (e: FormEvent) => {
     e.preventDefault();
+
+    if (!form.current) return;
 
     emailjs
       .sendForm(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         form.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY }
       )
       .then(
         (result) => {
